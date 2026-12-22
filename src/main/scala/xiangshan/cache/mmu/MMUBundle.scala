@@ -1473,6 +1473,7 @@ class PtwRespS2WithGpa(implicit p: Parameters) extends PtwRespS2 {
 }
 
 class L2TLBIO(implicit p: Parameters) extends PtwBundle {
+  val qos = Input(new xiangshan.QosTag)
   val hartId = Input(UInt(hartIdLen.W))
   val tlb = Vec(PtwWidth, Flipped(new TlbPtwIO))
   val sfence = Input(new SfenceBundle)
