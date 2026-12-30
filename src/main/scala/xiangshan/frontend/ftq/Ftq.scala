@@ -372,7 +372,9 @@ class Ftq(implicit p: Parameters) extends FtqModule
   )
 
   // as in 2-prefetch, the second fetch block must have passed the point of no return
+  // like the first, it also needs the entry after it to be free for Bpu, as Backend reads its predicted target there
   private val rawTwoFetchValid = passedPnr(fetchPtr(1)) &&
+    distanceBetween(fetchPtr(1), commitPtr(0)) < (FtqSize - 1).U &&
     (fetchReq(0).size +& fetchReq(1).size) <= FetchBlockInstNum.U && // the unit of fetchReq size is half-word
     fetchReq(0).vPageNumber === fetchReq(1).vPageNumber &&
     !(hasBackendFlag && (backendFlagPtr === fetchPtr(0) || backendFlagPtr === fetchPtr(1)))
